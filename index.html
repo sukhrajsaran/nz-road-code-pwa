@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="Bilingual English and Punjabi New Zealand Road Code learning and practice simulator.">
+  <title>NZ Road Code | Learn & Practise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark" aria-hidden="true">NZ</div>
+  <div class="brand">
+    <strong>NZ Road Code</strong>
+    <span>Learn • Practise • Drive safely</span>
+  </div>
+  <button id="installBtn" class="install-btn" hidden>Install app</button>
+</header>
+
+<main class="container">
+  <section class="welcome card">
+    <p class="eyebrow">ENGLISH + ਪੰਜਾਬੀ</p>
+    <h1>Learn real road situations visually.</h1>
+    <p>Short illustrated questions about indicating, roundabouts, merging, motorway exits, lane changes and blind spots.</p>
+    <div class="welcome-actions">
+      <button class="primary" data-go="visual-practice">Visual driving questions</button>
+      <button class="secondary" data-go="lessons">Read road rules</button>
+    </div>
+    <p class="small muted">A learning aid only — not an official NZTA test or a substitute for the current Road Code.</p>
+  </section>
+
+  <section class="stats-grid" aria-label="Your progress">
+    <div class="stat card"><span class="stat-number" id="statLessons">0/12</span><span>Lessons completed</span></div>
+    <div class="stat card"><span class="stat-number" id="statTests">0</span><span>Tests completed</span></div>
+    <div class="stat card"><span class="stat-number" id="statBest">—</span><span>Best mock score</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Main sections">
+    <button class="tab active" data-tab="home">Home</button>
+    <button class="tab" data-tab="lessons">Learn</button>
+    <button class="tab" data-tab="practice">Practise</button>
+    <button class="tab" data-tab="progress">Progress</button>
+  </nav>
+
+  <section id="homeView" class="view">
+    <h2>Your learning dashboard</h2>
+    <div class="feature-grid">
+      <button class="feature-card card" data-go="lessons"><span class="feature-icon">📘</span><strong>12 learning lessons</strong><span>Rules explained in simple English and Punjabi.</span></button>
+      <button class="feature-card card" data-go="visual-practice"><span class="feature-icon">🚗</span><strong>10 visual driving questions</strong><span>Clear diagrams with English and Punjabi explanations.</span></button>
+      <button class="feature-card card" data-go="visual-practice"><span class="feature-icon">🛣️</span><strong>Road situations</strong><span>Practise the manoeuvres you use every day.</span></button>
+      <button class="feature-card card" data-go="visuals"><span class="feature-icon">🚦</span><strong>Road signs & diagrams</strong><span>Study common signs and intersection layouts.</span></button>
+    </div>
+    <div class="notice">
+      <strong>Remember:</strong> In New Zealand, drive on the left. Follow signs and markings, and drive to the conditions — not simply to the posted speed limit.
+    </div>
+    <div class="resource-box card">
+      <h3>Official NZTA resources</h3>
+      <p>Use these official sources to confirm current rules and study material.</p>
+      <a href="https://www.nzta.govt.nz/roadcode" target="_blank" rel="noopener">Official Road Code ↗</a>
+      <a href="https://www.nzta.govt.nz/driver-licences/sit-a-driving-test/theory-test-for-learner-licence" target="_blank" rel="noopener">Learner theory test information ↗</a>
+      <a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/overview/updates-to-the-general-road-code" target="_blank" rel="noopener">Road Code updates ↗</a>
+      <a href="https://www.nzta.govt.nz/travelling-on-our-roads/visitors-and-new-residents/" target="_blank" rel="noopener">Visitors and new residents ↗</a>
+    </div>
+  </section>
+
+  <section id="lessonsView" class="view" hidden>
+    <div class="section-heading"><div><p class="eyebrow">LEARNING CENTRE</p><h2>Road rules, step by step</h2></div><span class="pill" id="lessonCount">0/12 complete</span></div>
+    <div id="lessonList" class="lesson-list"></div>
+    <article id="lessonDetail" class="card lesson-detail" hidden></article>
+  </section>
+
+  <section id="practiceView" class="view" hidden>
+    <p class="eyebrow">SHORT, ILLUSTRATED PRACTICE</p><h2>Practise real driving situations</h2>
+    <div class="practice-options">
+      <button class="option-card card" id="visualPracticeBtn"><strong>10 illustrated driving questions</strong><span>Recommended: indicators, roundabouts, merging, motorways and blind spots.</span></button>
+      <button class="option-card card" id="quickBtn"><strong>10-question general practice</strong><span>Short session with feedback after each answer.</span></button>
+      
+      <button class="option-card card" id="mockBtn"><strong>Full mock test</strong><span>35 multiple-choice questions. Target: 32/35.</span></button>
+    </div>
+    <div id="quizArea" class="card quiz-area" hidden></div>
+  </section>
+
+  <section id="progressView" class="view" hidden>
+    <p class="eyebrow">YOUR ACTIVITY</p><h2>Learning progress</h2>
+    <div class="card progress-card">
+      <div class="progress-line"><span>Lessons completed</span><strong id="progressLessonText">0/12</strong></div>
+      <div class="progress-track"><div id="lessonBar" class="progress-fill"></div></div>
+      <div class="progress-line"><span>Tests completed</span><strong id="progressTestsText">0</strong></div>
+      <div class="progress-line"><span>Best full mock score</span><strong id="progressBestText">Not attempted</strong></div>
+      <div id="historyList" class="history-list"></div>
+      <button id="resetProgress" class="danger-outline">Reset saved progress</button>
+    </div>
+  </section>
+
+  <section id="visualsView" class="view" hidden>
+    <p class="eyebrow">VISUAL LEARNING</p><h2>Signs and road situations</h2>
+    <div class="visual-grid">
+      <article class="card visual-card">
+        <svg viewBox="0 0 160 130" role="img" aria-label="Stop sign illustration"><polygon points="54,8 106,8 142,44 142,86 106,122 54,122 18,86 18,44" fill="#d62828" stroke="#9e1515" stroke-width="5"/><text x="80" y="75" font-size="25" font-weight="bold" fill="white" text-anchor="middle">STOP</text></svg>
+        <h3>STOP</h3><p>Come to a complete stop at the stop line, or before entering if there is no line.</p><p class="punjabi">ਪੂਰੀ ਤਰ੍ਹਾਂ ਰੁਕੋ।</p>
+      </article>
+      <article class="card visual-card">
+        <svg viewBox="0 0 160 130" role="img" aria-label="Give way sign illustration"><polygon points="80,119 12,14 148,14" fill="white" stroke="#d62828" stroke-width="9"/><text x="80" y="67" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">GIVE</text><text x="80" y="83" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">WAY</text></svg>
+        <h3>GIVE WAY</h3><p>Slow down and let traffic with priority proceed. Stop if necessary.</p><p class="punjabi">ਦੂਜੇ ਵਾਹਨਾਂ ਨੂੰ ਪਹਿਲਾਂ ਜਾਣ ਦਿਓ।</p>
+      </article>
+      <article class="card visual-card">
+        <svg viewBox="0 0 160 130" role="img" aria-label="Speed limit sign illustration"><circle cx="80" cy="65" r="52" fill="white" stroke="#d62828" stroke-width="9"/><text x="80" y="78" font-size="42" font-weight="bold" fill="#222" text-anchor="middle">50</text></svg>
+        <h3>Speed limit</h3><p>The number is the maximum legal speed in suitable conditions. You may need to go slower.</p><p class="punjabi">ਇਹ ਵੱਧ ਤੋਂ ਵੱਧ ਕਾਨੂੰਨੀ ਗਤੀ ਹੈ।</p>
+      </article>
+      <article class="card visual-card">
+        <svg viewBox="0 0 160 130" role="img" aria-label="Roundabout warning sign"><path d="M80 8 L148 119 H12 Z" fill="#ffdf35" stroke="#222" stroke-width="5"/><path d="M57 79 C45 54 80 39 96 54 C111 68 99 91 79 88 M94 45 L98 56 L109 51" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Roundabout warning</h3><p>Slow down, read lane markings and give way to traffic already on the roundabout.</p><p class="punjabi">ਗੋਲ ਚੌਰਾਹੇ 'ਤੇ ਹੌਲੀ ਚਲੋ ਅਤੇ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਟ੍ਰੈਫਿਕ ਨੂੰ ਰਸਤਾ ਦਿਓ।</p>
+      </article>
+    </div>
+    <div class="visual-learning-intro card">
+      <strong>More visual learning</strong>
+      <p>Explore illustrated road layouts, markings and hazards. Each diagram is a simplified learning aid — always follow the signs, signals and markings on the actual road.</p>
+      <p class="punjabi" lang="pa">ਹੋਰ ਚਿੱਤਰਾਂ ਰਾਹੀਂ ਸੜਕ ਦੇ ਨਿਯਮ ਸਿੱਖੋ। ਇਹ ਸਿਰਫ਼ ਸਿੱਖਣ ਲਈ ਸਧਾਰਣ ਚਿੱਤਰ ਹਨ — ਅਸਲ ਸੜਕ 'ਤੇ ਲੱਗੇ ਸੰਕੇਤਾਂ ਅਤੇ ਨਿਸ਼ਾਨਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ।</p>
+    </div>
+    <div id="expandedVisuals" class="expanded-visual-grid" aria-live="polite"></div>
+    <article class="card diagram-card">
+      <h3>Simple intersection example</h3>
+      <p>When two vehicles face the same control, turning traffic must apply the give-way rules. A driver turning right gives way to oncoming traffic turning left.</p>
+      <svg viewBox="0 0 340 230" role="img" aria-label="Intersection diagram showing a right-turning vehicle giving way to an oncoming left-turning vehicle">
+        <rect x="0" y="0" width="340" height="230" rx="12" fill="#e8eee9"/>
+        <rect x="0" y="78" width="340" height="76" fill="#555d65"/>
+        <rect x="132" y="0" width="76" height="230" fill="#555d65"/>
+        <path d="M0 116 H340 M170 0 V230" stroke="#fff" stroke-width="2" stroke-dasharray="12 10"/>
+        <rect x="78" y="91" width="40" height="22" rx="5" fill="#2f80c9"/>
+        <path d="M118 102 H151" stroke="#2f80c9" stroke-width="5" stroke-linecap="round"/>
+        <path d="M143 94 L154 102 L143 110" fill="none" stroke="#2f80c9" stroke-width="5"/>
+        <rect x="222" y="120" width="40" height="22" rx="5" fill="#e6a23c"/>
+        <path d="M222 131 H190 Q170 131 170 111" fill="none" stroke="#e6a23c" stroke-width="5" stroke-linecap="round"/>
+        <text x="12" y="66" font-size="11" fill="#18212a">Oncoming vehicle</text>
+        <text x="215" y="177" font-size="11" fill="#18212a">Turning right</text>
+        <text x="170" y="218" font-size="10" fill="#18212a" text-anchor="middle">Illustrative only — follow signs and actual road layout</text>
+      </svg>
+      <p class="punjabi">ਸੱਜੇ ਮੁੜਨ ਵਾਲੇ ਡਰਾਈਵਰ ਨੂੰ ਸਾਹਮਣੇ ਤੋਂ ਖੱਬੇ ਮੁੜ ਰਹੇ ਵਾਹਨ ਨੂੰ ਰਸਤਾ ਦੇਣਾ ਪੈਂਦਾ ਹੈ।</p>
+    </article>
+  </section>
+
+  <footer>
+    <p>Made for learning. Always check the current NZTA Road Code for the exact legal rule.</p>
+    <p><a href="https://www.nzta.govt.nz/roadcode" target="_blank" rel="noopener">NZTA Road Code</a> · <a href="https://www.nzta.govt.nz/" target="_blank" rel="noopener">NZTA website</a></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
